@@ -1,0 +1,10 @@
+@{ ViewData["Title"] = "Ana Sayfa"; }
+<div class="text-center py-5">
+    <h1 class="display-5">Veteriner Kliniği Randevu ve Hasta Takip Sistemi</h1>
+    <p class="lead">Evcil dostlarınız için randevu alın, aşı ve muayene geçmişini takip edin.</p>
+    @if (User.Identity?.IsAuthenticated != true)
+    {
+        <a class="btn btn-primary btn-lg" asp-controller="Account" asp-action="Register">Üye Ol</a>
+        <a class="btn btn-outline-secondary btn-lg" asp-controller="Account" asp-action="Login">Giriş Yap</a>
+    }
+</div>

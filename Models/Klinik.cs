@@ -1,0 +1,35 @@
+using System.ComponentModel.DataAnnotations;
+
+namespace VetKlinik.Models;
+
+public class Klinik
+{
+    public int Id { get; set; }
+
+    [Required(ErrorMessage = "Klinik adı zorunludur."), StringLength(100)]
+    public string Ad { get; set; } = string.Empty;
+
+    [StringLength(250)]
+    public string? Adres { get; set; }
+
+    [Phone(ErrorMessage = "Geçerli bir telefon giriniz."), StringLength(20)]
+    public string? Telefon { get; set; }
+
+    public List<KlinikCalismaSaati> CalismaSaatleri { get; set; } = new();
+}
+
+public class KlinikCalismaSaati
+{
+    public int Id { get; set; }
+    public int KlinikId { get; set; }
+    public Klinik? Klinik { get; set; }
+
+    [Display(Name = "Gün")]
+    public DayOfWeek Gun { get; set; }
+
+    [Display(Name = "Açılış")]
+    public TimeSpan Acilis { get; set; }
+
+    [Display(Name = "Kapanış")]
+    public TimeSpan Kapanis { get; set; }
+}
