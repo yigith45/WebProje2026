@@ -1,0 +1,30 @@
+@model Klinik
+@{ ViewData["Title"] = "Klinik"; }
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>@Model.Ad</h2>
+    <a class="btn btn-outline-primary" asp-action="Edit">Bilgileri Düzenle</a>
+</div>
+<dl class="row">
+    <dt class="col-sm-2">Adres</dt><dd class="col-sm-10">@Model.Adres</dd>
+    <dt class="col-sm-2">Telefon</dt><dd class="col-sm-10">@Model.Telefon</dd>
+</dl>
+<div class="d-flex justify-content-between align-items-center mt-4 mb-2">
+    <h4>Çalışma Saatleri</h4>
+    <a class="btn btn-primary btn-sm" asp-action="SaatCreate">Gün Ekle</a>
+</div>
+<table class="table table-striped">
+    <thead><tr><th>Gün</th><th>Açılış</th><th>Kapanış</th><th></th></tr></thead>
+    <tbody>
+    @foreach (var s in Model.CalismaSaatleri.OrderBy(s => (s.Gun == DayOfWeek.Sunday ? 7 : (int)s.Gun)))
+    {
+        <tr>
+            <td>@s.Gun.GunAdi()</td><td>@s.Acilis.SaatMetni()</td><td>@s.Kapanis.SaatMetni()</td>
+            <td class="text-end">
+                <form asp-action="SaatDelete" asp-route-id="@s.Id" method="post" class="d-inline" onsubmit="return confirm('Silinsin mi?');">
+                    <button class="btn btn-sm btn-outline-danger">Sil</button>
+                </form>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

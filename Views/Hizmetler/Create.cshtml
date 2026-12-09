@@ -1,0 +1,9 @@
+@model Hizmet
+@{ ViewData["Title"] = "Yeni Hizmet"; }
+<h2>Yeni Hizmet</h2>
+<form asp-action="Create" method="post" class="col-md-6">
+    <partial name="_Form" model="Model" />
+    <button class="btn btn-primary">Kaydet</button>
+    <a class="btn btn-link" asp-action="Index">İptal</a>
+</form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

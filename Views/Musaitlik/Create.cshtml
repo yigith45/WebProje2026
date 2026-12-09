@@ -1,0 +1,10 @@
+@model MusaitlikSaati
+@{ ViewData["Title"] = "Yeni Müsaitlik Aralığı"; }
+<h2>Yeni Müsaitlik Aralığı</h2>
+<form asp-action="Create" method="post" class="col-md-5">
+    <input type="hidden" asp-for="VeterinerId" />
+    <partial name="_Form" model="Model" />
+    <button class="btn btn-primary">Kaydet</button>
+    <a class="btn btn-link" asp-action="Index" asp-route-veterinerId="@Model.VeterinerId">İptal</a>
+</form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

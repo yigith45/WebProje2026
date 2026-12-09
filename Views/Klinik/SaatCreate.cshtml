@@ -1,0 +1,15 @@
+@model KlinikCalismaSaati
+@{ ViewData["Title"] = "Çalışma Saati Ekle"; }
+<h2>Çalışma Saati Ekle</h2>
+<form asp-action="SaatCreate" method="post" class="col-md-5">
+    <input type="hidden" asp-for="KlinikId" />
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="mb-3"><label asp-for="Gun" class="form-label"></label><select asp-for="Gun" asp-items="(SelectList)ViewBag.Gunler" class="form-select"></select></div>
+    <div class="row">
+        <div class="col-md-6 mb-3"><label asp-for="Acilis" class="form-label"></label><input asp-for="Acilis" type="time" class="form-control" /></div>
+        <div class="col-md-6 mb-3"><label asp-for="Kapanis" class="form-label"></label><input asp-for="Kapanis" type="time" class="form-control" /></div>
+    </div>
+    <button class="btn btn-primary">Kaydet</button>
+    <a class="btn btn-link" asp-action="Index">İptal</a>
+</form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

@@ -1,0 +1,12 @@
+@model VeterinerFormViewModel
+@{ ViewData["Title"] = "Veterineri Düzenle"; }
+<h2>Veterineri Düzenle</h2>
+<form asp-action="Edit" method="post" class="col-md-8">
+    <input type="hidden" asp-for="Id" />
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="mb-3"><label asp-for="AdSoyad" class="form-label"></label><input asp-for="AdSoyad" class="form-control" /><span asp-validation-for="AdSoyad" class="text-danger"></span></div>
+    <partial name="_Secimler" model="Model" />
+    <button class="btn btn-primary">Güncelle</button>
+    <a class="btn btn-link" asp-action="Index">İptal</a>
+</form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

@@ -1,0 +1,15 @@
+@model Veteriner
+@{ ViewData["Title"] = Model.AdSoyad; }
+<h2>@Model.AdSoyad</h2>
+<dl class="row">
+    <dt class="col-sm-3">Uzmanlıklar</dt><dd class="col-sm-9">@(Model.Uzmanliklar.Any() ? string.Join(", ", Model.Uzmanliklar.Select(u => u.Ad)) : "-")</dd>
+    <dt class="col-sm-3">Hizmetler</dt><dd class="col-sm-9">@(Model.Hizmetler.Any() ? string.Join(", ", Model.Hizmetler.Select(h => h.Ad)) : "-")</dd>
+    <dt class="col-sm-3">Müsaitlik</dt>
+    <dd class="col-sm-9">
+        @foreach (var m in Model.MusaitlikSaatleri.OrderBy(m => (m.Gun == DayOfWeek.Sunday ? 7 : (int)m.Gun)).ThenBy(m => m.Baslangic))
+        {
+            <div>@m.Gun.GunAdi(): @m.Baslangic.SaatMetni() - @m.Bitis.SaatMetni()</div>
+        }
+    </dd>
+</dl>
+<a class="btn btn-link" asp-action="Index">Listeye dön</a>

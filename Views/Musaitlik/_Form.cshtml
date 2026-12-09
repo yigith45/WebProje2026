@@ -1,0 +1,7 @@
+@model MusaitlikSaati
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+<div class="mb-3"><label asp-for="Gun" class="form-label"></label><select asp-for="Gun" asp-items="(SelectList)ViewBag.Gunler" class="form-select"></select></div>
+<div class="row">
+    <div class="col-md-6 mb-3"><label asp-for="Baslangic" class="form-label"></label><input asp-for="Baslangic" type="time" class="form-control" /><span asp-validation-for="Baslangic" class="text-danger"></span></div>
+    <div class="col-md-6 mb-3"><label asp-for="Bitis" class="form-label"></label><input asp-for="Bitis" type="time" class="form-control" /><span asp-validation-for="Bitis" class="text-danger"></span></div>
+</div>

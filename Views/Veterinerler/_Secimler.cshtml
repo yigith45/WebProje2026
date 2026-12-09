@@ -1,0 +1,23 @@
+@model VeterinerFormViewModel
+<div class="row">
+    <div class="col-md-6 mb-3">
+        <label class="form-label">Uzmanlık Alanları</label>
+        @foreach (var u in Model.TumUzmanliklar)
+        {
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" name="UzmanlikIds" value="@u.Id" id="u@(u.Id)" checked="@Model.UzmanlikIds.Contains(u.Id)" />
+                <label class="form-check-label" for="u@(u.Id)">@u.Ad</label>
+            </div>
+        }
+    </div>
+    <div class="col-md-6 mb-3">
+        <label class="form-label">Verebildiği Hizmetler</label>
+        @foreach (var h in Model.TumHizmetler)
+        {
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" name="HizmetIds" value="@h.Id" id="h@(h.Id)" checked="@Model.HizmetIds.Contains(h.Id)" />
+                <label class="form-check-label" for="h@(h.Id)">@h.Ad</label>
+            </div>
+        }
+    </div>
+</div>

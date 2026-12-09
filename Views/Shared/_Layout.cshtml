@@ -25,6 +25,7 @@
                         {
                             @if (User.IsInRole("Admin"))
                             {
+                                <li class="nav-item"><a class="nav-link" asp-controller="Admin" asp-action="Index">Yönetim Paneli</a></li>
                                 <li class="nav-item"><a class="nav-link" asp-controller="Hizmetler" asp-action="Index">Hizmetler</a></li>
                                 <li class="nav-item"><a class="nav-link" asp-controller="Veterinerler" asp-action="Index">Veterinerler</a></li>
                             }
@@ -53,6 +54,8 @@
     </header>
     <div class="container">
         <main role="main" class="pb-3">
+            @if (TempData["Mesaj"] != null) { <div class="alert alert-success">@TempData["Mesaj"]</div> }
+            @if (TempData["Hata"] != null) { <div class="alert alert-danger">@TempData["Hata"]</div> }
             @RenderBody()
         </main>
     </div>
