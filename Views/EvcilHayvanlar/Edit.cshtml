@@ -1,0 +1,11 @@
+@model EvcilHayvanFormViewModel
+@{ ViewData["Title"] = "Hayvanı Düzenle"; }
+<h2>Hayvanı Düzenle</h2>
+<form asp-action="Edit" method="post" enctype="multipart/form-data" class="col-md-8">
+    <input type="hidden" asp-for="Id" />
+    <input type="hidden" asp-for="MevcutFotograf" />
+    <partial name="_Form" model="Model" />
+    <button class="btn btn-primary">Güncelle</button>
+    <a class="btn btn-link" asp-action="Details" asp-route-id="@Model.Id">İptal</a>
+</form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

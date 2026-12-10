@@ -1,0 +1,40 @@
+@model List<EvcilHayvan>
+@{
+    ViewData["Title"] = "Hayvanlar";
+    var gosterSahip = User.IsInRole("Admin") || User.IsInRole("Veteriner");
+}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>@(gosterSahip ? "Evcil Hayvanlar" : "Hayvanlarım")</h2>
+    @if (User.IsInRole("Uye")) { <a class="btn btn-primary" asp-action="Create">Yeni Hayvan</a> }
+</div>
+@if (!Model.Any())
+{
+    <div class="alert alert-info">Henüz kayıtlı hayvan yok.</div>
+}
+else
+{
+    <div class="row g-3">
+    @foreach (var h in Model)
+    {
+        <div class="col-md-4">
+            <div class="card h-100">
+                @if (!string.IsNullOrEmpty(h.FotografYolu)) { <img src="@h.FotografYolu" class="card-img-top" style="height:180px;object-fit:cover" alt="@h.Ad" /> }
+                <div class="card-body">
+                    <h5 class="card-title">@h.Ad</h5>
+                    <p class="card-text text-muted mb-1">@h.Tur @(string.IsNullOrEmpty(h.Irk) ? "" : "· " + h.Irk)</p>
+                    <p class="card-text mb-1">@h.Kilo kg · @h.DogumTarihi.ToString("dd.MM.yyyy")</p>
+                    @if (gosterSahip) { <p class="card-text small">Sahibi: @h.Sahip?.AdSoyad</p> }
+                </div>
+                <div class="card-footer bg-white">
+                    <a class="btn btn-sm btn-outline-secondary" asp-action="Details" asp-route-id="@h.Id">Detay</a>
+                    @if (User.IsInRole("Admin") || User.IsInRole("Uye"))
+                    {
+                        <a class="btn btn-sm btn-outline-primary" asp-action="Edit" asp-route-id="@h.Id">Düzenle</a>
+                        <a class="btn btn-sm btn-outline-danger" asp-action="Delete" asp-route-id="@h.Id">Sil</a>
+                    }
+                </div>
+            </div>
+        </div>
+    }
+    </div>
+}

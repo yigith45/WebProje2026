@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using VetKlinik.Data;
 using VetKlinik.Models;
+using VetKlinik.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -28,6 +29,9 @@ builder.Services.ConfigureApplicationCookie(o =>
     o.AccessDeniedPath = "/Account/AccessDenied";
 });
 
+// İş kuralları servis katmanında; MVC, API ve MCP aynı servisleri kullanır.
+builder.Services.AddScoped<IEvcilHayvanService, EvcilHayvanService>();
+
 builder.Services.AddControllersWithViews();
 
 var app = builder.Build();
@@ -39,6 +43,8 @@ if (!app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+// Yüklenen hayvan fotoğrafları (wwwroot/uploads) çalışma anında eklendiği için gerekli
+app.UseStaticFiles();
 app.UseRouting();
 app.UseAuthentication();
 app.UseAuthorization();
