@@ -1,0 +1,62 @@
+@model List<Randevu>
+@{
+    ViewData["Title"] = "Randevular";
+    var admin = User.IsInRole("Admin");
+    var hekim = User.IsInRole("Veteriner");
+    var uye = User.IsInRole("Uye");
+}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Randevular</h2>
+    @if (uye || admin) { <a class="btn btn-primary" asp-action="Create">Randevu Al</a> }
+</div>
+@if (!Model.Any())
+{
+    <div class="alert alert-info">Randevu bulunmuyor.</div>
+}
+else
+{
+<table class="table table-striped align-middle">
+    <thead><tr><th>Tarih / Saat</th><th>Hayvan</th><th>Hizmet</th><th>Hekim</th><th>Süre</th><th>Ücret</th><th>Durum</th><th></th></tr></thead>
+    <tbody>
+    @foreach (var r in Model)
+    {
+        var rozet = r.Durum switch
+        {
+            RandevuDurumu.Bekliyor => "bg-warning text-dark",
+            RandevuDurumu.Onaylandi => "bg-success",
+            RandevuDurumu.Reddedildi => "bg-danger",
+            _ => "bg-secondary"
+        };
+        <tr>
+            <td>@r.Baslangic.ToString("dd.MM.yyyy HH:mm")</td>
+            <td>@r.EvcilHayvan?.Ad @if (admin || hekim) { <div class="small text-muted">@r.EvcilHayvan?.Sahip?.AdSoyad</div> }</td>
+            <td>@r.Hizmet?.Ad</td>
+            <td>@r.Veteriner?.AdSoyad</td>
+            <td>@r.SureDakika dk</td>
+            <td>@r.Ucret.ToString("N2") ₺</td>
+            <td><span class="badge @rozet">@r.Durum</span></td>
+            <td class="text-end text-nowrap">
+                <a class="btn btn-sm btn-outline-secondary" asp-action="Details" asp-route-id="@r.Id">Detay</a>
+                @if ((admin || hekim) && r.Durum == RandevuDurumu.Bekliyor)
+                {
+                    <form asp-action="Onayla" asp-route-id="@r.Id" method="post" class="d-inline"><button class="btn btn-sm btn-success">Onayla</button></form>
+                    <form asp-action="Reddet" asp-route-id="@r.Id" method="post" class="d-inline"><button class="btn btn-sm btn-danger">Reddet</button></form>
+                }
+                @if ((admin || hekim) && (r.Durum == RandevuDurumu.Onaylandi || r.Durum == RandevuDurumu.Tamamlandi))
+                {
+                    <a class="btn btn-sm btn-outline-primary" asp-action="Tamamla" asp-route-id="@r.Id">Muayene Notu</a>
+                }
+                @if ((uye || admin) && r.Durum == RandevuDurumu.Bekliyor)
+                {
+                    <a class="btn btn-sm btn-outline-primary" asp-action="Edit" asp-route-id="@r.Id">Düzenle</a>
+                }
+                @if (admin || (uye && (r.Durum == RandevuDurumu.Bekliyor || r.Durum == RandevuDurumu.Onaylandi)))
+                {
+                    <a class="btn btn-sm btn-outline-danger" asp-action="Delete" asp-route-id="@r.Id">@(admin ? "Sil" : "İptal")</a>
+                }
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
+}

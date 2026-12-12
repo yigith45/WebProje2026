@@ -1,0 +1,50 @@
+@model RandevuFormViewModel
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+<input type="hidden" asp-for="Id" />
+<input type="hidden" asp-for="VeterinerId" id="VeterinerId" />
+<input type="hidden" asp-for="Baslangic" id="Baslangic" value="@(Model.Baslangic?.ToString("yyyy-MM-ddTHH:mm") ?? "")" />
+
+<div class="row">
+    <div class="col-md-4 mb-3">
+        <label asp-for="EvcilHayvanId" class="form-label"></label>
+        @if (Model.Duzenleme)
+        {
+            <input type="hidden" asp-for="EvcilHayvanId" />
+            <input class="form-control" value="@Model.HayvanAdi" disabled />
+        }
+        else
+        {
+            <select asp-for="EvcilHayvanId" class="form-select">
+                <option value="0">Seçiniz</option>
+                @foreach (var h in Model.Hayvanlar)
+                {
+                    <option value="@h.Id" selected="@(h.Id == Model.EvcilHayvanId)">@h.Ad (@h.Tur)@(User.IsInRole("Admin") ? " - " + h.Sahip?.AdSoyad : "")</option>
+                }
+            </select>
+        }
+        <span asp-validation-for="EvcilHayvanId" class="text-danger"></span>
+    </div>
+    <div class="col-md-4 mb-3">
+        <label asp-for="HizmetId" class="form-label"></label>
+        <select asp-for="HizmetId" class="form-select" id="HizmetId">
+            <option value="0">Seçiniz</option>
+            @foreach (var h in Model.Hizmetler)
+            {
+                <option value="@h.Id" selected="@(h.Id == Model.HizmetId)">@h.Ad (@h.SureDakika dk - @h.Ucret.ToString("N2") ₺)</option>
+            }
+        </select>
+        <span asp-validation-for="HizmetId" class="text-danger"></span>
+    </div>
+    <div class="col-md-4 mb-3">
+        <label asp-for="Tarih" class="form-label">Tarih</label>
+        <input asp-for="Tarih" class="form-control" id="Tarih" min="@DateTime.Today.ToString("yyyy-MM-dd")" />
+    </div>
+</div>
+
+<div class="mb-3">
+    <label class="form-label">Uygun Saatler</label>
+    <div id="saatler" class="border rounded p-2" style="min-height:60px">
+        <span class="text-muted">Hizmet ve tarih seçtiğinizde uygun saatler burada listelenir.</span>
+    </div>
+    <div id="secim" class="mt-2 fw-semibold text-success"></div>
+</div>

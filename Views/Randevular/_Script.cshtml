@@ -1,0 +1,52 @@
+<script>
+        $(function () {
+            var secilenBaslangic = $('#Baslangic').val();
+            var secilenVet = $('#VeterinerId').val();
+
+            function saatleriYukle() {
+                var hizmet = $('#HizmetId').val();
+                var tarih = $('#Tarih').val();
+                if (!hizmet || hizmet === '0' || !tarih) return;
+
+                $.getJSON('@Url.Action("UygunSaatler", "Randevular")', { hizmetId: hizmet, tarih: tarih }, function (liste) {
+                    var kutu = $('#saatler').empty();
+                    if (!liste.length) {
+                        kutu.append('<span class="text-danger">Bu gün için uygun saat bulunamadı. Başka bir tarih deneyin.</span>');
+                        return;
+                    }
+                    var gruplar = {};
+                    $.each(liste, function (i, s) { (gruplar[s.veteriner] = gruplar[s.veteriner] || []).push(s); });
+                    $.each(gruplar, function (ad, saatler) {
+                        var satir = $('<div class="mb-2"></div>').append($('<strong class="me-2"></strong>').text(ad));
+                        $.each(saatler, function (i, s) {
+                            var secili = (s.baslangic === secilenBaslangic && String(s.veterinerId) === String(secilenVet));
+                            var dugme = $('<button type="button" class="btn btn-sm m-1 slot"></button>')
+                                .addClass(secili ? 'btn-success' : 'btn-outline-primary')
+                                .text(s.saat)
+                                .data('vet', s.veterinerId).data('bas', s.baslangic).data('ad', ad);
+                            satir.append(dugme);
+                        });
+                        kutu.append(satir);
+                    });
+                });
+            }
+
+            $('#saatler').on('click', '.slot', function () {
+                $('.slot').removeClass('btn-success').addClass('btn-outline-primary');
+                $(this).removeClass('btn-outline-primary').addClass('btn-success');
+                secilenVet = $(this).data('vet');
+                secilenBaslangic = $(this).data('bas');
+                $('#VeterinerId').val(secilenVet);
+                $('#Baslangic').val(secilenBaslangic);
+                $('#secim').text('Seçilen: ' + $(this).data('ad') + ' - ' + secilenBaslangic.replace('T', ' '));
+            });
+
+            // Hizmet veya tarih değişince seçim sıfırlanır ve liste yenilenir
+            $('#HizmetId, #Tarih').on('change', function () {
+                secilenVet = ''; secilenBaslangic = '';
+                $('#VeterinerId').val(''); $('#Baslangic').val(''); $('#secim').text('');
+                saatleriYukle();
+            });
+            saatleriYukle();
+        });
+    </script>

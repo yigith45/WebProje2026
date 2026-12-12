@@ -11,6 +11,8 @@ public interface IEvcilHayvanService
     Task<EvcilHayvan> EkleAsync(EvcilHayvan hayvan, Kullanici k);
     Task<bool> GuncelleAsync(EvcilHayvan form, Kullanici k);
     Task<bool> SilAsync(int id, Kullanici k);
+    // Hayvanın sahibi mi (veya admin mi)? Randevu servisi bu kuralı buradan kullanır.
+    Task<bool> HayvanSahibiMiAsync(int id, Kullanici k);
 
     Task<AsiKaydi?> AsiGetirAsync(int asiId, Kullanici k);
     Task<bool> AsiEkleAsync(AsiKaydi asi, Kullanici k);
@@ -73,6 +75,9 @@ public class EvcilHayvanService : IEvcilHayvanService
         await _db.SaveChangesAsync();
         return true;
     }
+
+    public Task<bool> HayvanSahibiMiAsync(int id, Kullanici k) =>
+        Duzenlenebilir(k).AnyAsync(e => e.Id == id);
 
     public async Task<bool> SilAsync(int id, Kullanici k)
     {

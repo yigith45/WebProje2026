@@ -18,6 +18,7 @@
         </dl>
         @if (sahipMi)
         {
+            <a class="btn btn-sm btn-success" asp-controller="Randevular" asp-action="Create" asp-route-evcilHayvanId="@Model.Id">Randevu Al</a>
             <a class="btn btn-sm btn-outline-primary" asp-action="Edit" asp-route-id="@Model.Id">Düzenle</a>
             <a class="btn btn-sm btn-outline-danger" asp-action="Delete" asp-route-id="@Model.Id">Sil</a>
         }

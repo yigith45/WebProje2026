@@ -31,6 +31,7 @@ builder.Services.ConfigureApplicationCookie(o =>
 
 // İş kuralları servis katmanında; MVC, API ve MCP aynı servisleri kullanır.
 builder.Services.AddScoped<IEvcilHayvanService, EvcilHayvanService>();
+builder.Services.AddScoped<IRandevuService, RandevuService>();
 
 builder.Services.AddControllersWithViews();
 

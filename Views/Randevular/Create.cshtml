@@ -1,0 +1,12 @@
+@model RandevuFormViewModel
+@{ ViewData["Title"] = "Randevu Al"; }
+<h2>Randevu Al</h2>
+<form asp-action="Create" method="post">
+    <partial name="_Form" model="Model" />
+    <button class="btn btn-primary">Randevu Oluştur</button>
+    <a class="btn btn-link" asp-action="Index">İptal</a>
+</form>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <partial name="_Script" />
+}
