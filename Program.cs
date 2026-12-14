@@ -1,5 +1,8 @@
+using System.Security.Cryptography;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.IdentityModel.Tokens;
 using VetKlinik.Data;
 using VetKlinik.Models;
 using VetKlinik.Services;
@@ -29,9 +32,42 @@ builder.Services.ConfigureApplicationCookie(o =>
     o.AccessDeniedPath = "/Account/AccessDenied";
 });
 
+// ---- JWT (REST API ve MCP için). MVC sayfaları cookie ile devam eder. ----
+// İmzalama anahtarı depoya konmaz: User Secrets'tan ("Jwt:Key") okunur.
+// Tanımlı değilse bu çalıştırma için rastgele bir anahtar üretilir (uygulama yeniden başlayınca eski token'lar geçersiz olur).
+var jwtAnahtar = builder.Configuration["Jwt:Key"];
+if (string.IsNullOrWhiteSpace(jwtAnahtar) || jwtAnahtar.Length < 32)
+{
+    jwtAnahtar = Convert.ToBase64String(RandomNumberGenerator.GetBytes(48));
+    Console.WriteLine("UYARI: Jwt:Key (en az 32 karakter) User Secrets'ta tanımlı değil; geçici anahtar üretildi.");
+}
+var jwt = new JwtAyarlari(
+    jwtAnahtar,
+    builder.Configuration["Jwt:Issuer"] ?? "VetKlinik",
+    builder.Configuration["Jwt:Audience"] ?? "VetKlinikIstemcileri",
+    int.TryParse(builder.Configuration["Jwt:SureDakika"], out var sure) ? sure : 120);
+builder.Services.AddSingleton(jwt);
+builder.Services.AddSingleton<JwtTokenService>();
+
+builder.Services.AddAuthentication()
+    .AddJwtBearer(JwtBearerDefaults.AuthenticationScheme, o =>
+    {
+        o.MapInboundClaims = false; // "sub" ve "role" claim adları olduğu gibi kalsın
+        o.TokenValidationParameters = new TokenValidationParameters
+        {
+            ValidateIssuer = true, ValidIssuer = jwt.Issuer,
+            ValidateAudience = true, ValidAudience = jwt.Audience,
+            ValidateIssuerSigningKey = true, IssuerSigningKey = jwt.Anahtar,
+            ValidateLifetime = true, ClockSkew = TimeSpan.FromMinutes(1),
+            NameClaimType = "name", RoleClaimType = "role"
+        };
+    });
+
 // İş kuralları servis katmanında; MVC, API ve MCP aynı servisleri kullanır.
 builder.Services.AddScoped<IEvcilHayvanService, EvcilHayvanService>();
 builder.Services.AddScoped<IRandevuService, RandevuService>();
+builder.Services.AddScoped<IVeterinerService, VeterinerService>();
+builder.Services.AddScoped<IRaporService, RaporService>();
 
 builder.Services.AddControllersWithViews();
 
@@ -50,6 +86,7 @@ app.UseRouting();
 app.UseAuthentication();
 app.UseAuthorization();
 app.MapStaticAssets();
+app.MapControllers(); // [Route("api/...")] ile tanımlı API uçları
 
 app.MapControllerRoute(
     name: "default",

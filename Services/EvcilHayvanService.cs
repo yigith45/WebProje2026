@@ -8,6 +8,8 @@ public interface IEvcilHayvanService
 {
     Task<List<EvcilHayvan>> ListeAsync(Kullanici k);
     Task<EvcilHayvan?> GetirAsync(int id, Kullanici k);
+    // Kullanıcının erişebildiği hayvanlar arasında ada göre arar (aşılarıyla birlikte)
+    Task<List<EvcilHayvan>> AdlaAraAsync(string ad, Kullanici k);
     Task<EvcilHayvan> EkleAsync(EvcilHayvan hayvan, Kullanici k);
     Task<bool> GuncelleAsync(EvcilHayvan form, Kullanici k);
     Task<bool> SilAsync(int id, Kullanici k);
@@ -52,6 +54,13 @@ public class EvcilHayvanService : IEvcilHayvanService
             .Include(e => e.Randevular).ThenInclude(r => r.Hizmet)
             .Include(e => e.Randevular).ThenInclude(r => r.Veteriner)
             .FirstOrDefaultAsync(e => e.Id == id);
+
+    public Task<List<EvcilHayvan>> AdlaAraAsync(string ad, Kullanici k)
+    {
+        ad = (ad ?? string.Empty).Trim();
+        return Erisilebilir(k).Include(e => e.Sahip).Include(e => e.Asilar)
+            .Where(e => e.Ad.Contains(ad)).OrderBy(e => e.Ad).ToListAsync();
+    }
 
     public async Task<EvcilHayvan> EkleAsync(EvcilHayvan hayvan, Kullanici k)
     {

@@ -10,7 +10,7 @@ public record Kullanici(string Id, bool Admin, bool Veteriner);
 public static class KullaniciExtensions
 {
     public static Kullanici ToKullanici(this ClaimsPrincipal p) =>
-        new(p.FindFirstValue(ClaimTypes.NameIdentifier)
+        new(p.FindFirstValue(ClaimTypes.NameIdentifier) ?? p.FindFirstValue("sub")
                 ?? throw new InvalidOperationException("Kullanıcı kimliği bulunamadı."),
             p.IsInRole(Roller.Admin),
             p.IsInRole(Roller.Veteriner));

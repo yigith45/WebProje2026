@@ -1,0 +1,34 @@
+@host = https://localhost:7009
+# Portu launchSettings.json'daki https adresine göre değiştir.
+
+### 1) Giriş: token al (admin)
+POST {{host}}/api/auth/token
+Content-Type: application/json
+
+{ "email": "b231200029@sakarya.edu.tr", "sifre": "sau" }
+
+### Dönen "token" değerini aşağıya yapıştır
+@token = BURAYA_TOKEN
+
+### 2) Tüm veterinerler
+GET {{host}}/api/veterinerler
+Authorization: Bearer {{token}}
+
+### 3) Belirli gün ve hizmet için uygun hekimler
+GET {{host}}/api/veterinerler/musait?hizmetId=1&tarih=2026-12-21
+Authorization: Bearer {{token}}
+
+### 4) Hayvanın aşı geçmişi ve yaklaşan aşıları
+GET {{host}}/api/hayvanlar/1/asilar
+Authorization: Bearer {{token}}
+
+### 5) Hizmet türüne göre randevu sayısı ve ciro (yalnızca admin)
+GET {{host}}/api/raporlar/hizmet-ozeti
+Authorization: Bearer {{token}}
+
+### 6) Randevu oluştur (üye token'ı ile)
+POST {{host}}/api/randevular
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "evcilHayvanId": 1, "hizmetId": 1, "veterinerId": 1, "baslangic": "2026-12-21T10:00:00" }

@@ -20,6 +20,7 @@ public record RandevuSonuc(bool Basarili, string? Hata, Randevu? Randevu = null,
 public interface IRandevuService
 {
     Task<List<Hizmet>> HizmetListesiAsync();
+    Task<Hizmet?> HizmetGetirAsync(int id);
     Task<List<UygunSaat>> UygunSaatlerAsync(int hizmetId, DateTime tarih);
     Task<List<Randevu>> ListeAsync(Kullanici k);
     Task<Randevu?> GetirAsync(int id, Kullanici k);
@@ -42,6 +43,8 @@ public class RandevuService : IRandevuService
         _db = db;
         _hayvanlar = hayvanlar;
     }
+
+    public Task<Hizmet?> HizmetGetirAsync(int id) => _db.Hizmetler.FirstOrDefaultAsync(h => h.Id == id);
 
     public Task<List<Hizmet>> HizmetListesiAsync() => _db.Hizmetler.OrderBy(h => h.Ad).ToListAsync();
 
