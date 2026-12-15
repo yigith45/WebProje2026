@@ -69,6 +69,12 @@ builder.Services.AddScoped<IRandevuService, RandevuService>();
 builder.Services.AddScoped<IVeterinerService, VeterinerService>();
 builder.Services.AddScoped<IRaporService, RaporService>();
 
+// ---- MCP sunucusu: yapay zekâ asistanları /mcp adresinden araçları çağırır ----
+builder.Services.AddHttpContextAccessor();
+builder.Services.AddMcpServer()
+    .WithHttpTransport(o => o.Stateless = true)   // her istek bağımsız; kimlik her çağrıda JWT'den okunur
+    .WithTools<VetKlinik.Mcp.VetMcpAraclari>();
+
 builder.Services.AddControllersWithViews();
 
 var app = builder.Build();
@@ -87,6 +93,10 @@ app.UseAuthentication();
 app.UseAuthorization();
 app.MapStaticAssets();
 app.MapControllers(); // [Route("api/...")] ile tanımlı API uçları
+
+// MCP ucu yetkilendirme ile korunur: geçerli bir JWT (Authorization: Bearer ...) gerekir.
+app.MapMcp("/mcp").RequireAuthorization(p =>
+    p.AddAuthenticationSchemes(JwtBearerDefaults.AuthenticationScheme).RequireAuthenticatedUser());
 
 app.MapControllerRoute(
     name: "default",

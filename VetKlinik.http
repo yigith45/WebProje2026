@@ -8,7 +8,7 @@ Content-Type: application/json
 { "email": "b231200029@sakarya.edu.tr", "sifre": "sau" }
 
 ### Dönen "token" değerini aşağıya yapıştır
-@token = BURAYA_TOKEN
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhdWQiOiJWZXRLbGluaWtJc3RlbWNpbGVyaSIsImlzcyI6IlZldEtsaW5payIsImV4cCI6MTc5NzYwOTY2OSwic3ViIjoiODdiY2FmZjAtMTcwNC00ZmY3LTgxM2EtNGRjOTExOTIzODAyIiwibmFtZSI6ImIyMzEyMDAwMjlAc2FrYXJ5YS5lZHUudHIiLCJyb2xlIjoiQWRtaW4iLCJpYXQiOjE3OTc2MDI0NjksIm5iZiI6MTc5NzYwMjQ2OX0.fG9VHdC-E53bPhUYrqSWyDTzwbDXiO5hH4Vjmu1BUfc
 
 ### 2) Tüm veterinerler
 GET {{host}}/api/veterinerler
