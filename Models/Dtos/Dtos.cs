@@ -6,8 +6,8 @@ namespace VetKlinik.Models.Dtos;
 
 public class TokenIstekDto
 {
-    [Required, EmailAddress] public string Email { get; set; } = string.Empty;
-    [Required] public string Sifre { get; set; } = string.Empty;
+    [Required(ErrorMessage = "{0} alanı zorunludur."), EmailAddress(ErrorMessage = "Geçerli bir e-posta adresi giriniz.")] public string Email { get; set; } = string.Empty;
+    [Required(ErrorMessage = "{0} alanı zorunludur.")] public string Sifre { get; set; } = string.Empty;
 }
 
 public record TokenYanitDto(string Token, DateTime Bitis, string[] Roller);
@@ -31,7 +31,7 @@ public class RandevuOlusturDto
     [Range(1, int.MaxValue, ErrorMessage = "evcilHayvanId gereklidir.")] public int EvcilHayvanId { get; set; }
     [Range(1, int.MaxValue, ErrorMessage = "hizmetId gereklidir.")] public int HizmetId { get; set; }
     [Range(1, int.MaxValue, ErrorMessage = "veterinerId gereklidir.")] public int VeterinerId { get; set; }
-    [Required] public DateTime? Baslangic { get; set; }
+    [Required(ErrorMessage = "{0} alanı zorunludur.")] public DateTime? Baslangic { get; set; }
 }
 
 public record HizmetOzetDto(int HizmetId, string HizmetAdi, int RandevuSayisi, decimal Ciro);

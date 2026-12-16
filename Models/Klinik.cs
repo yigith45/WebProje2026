@@ -6,13 +6,13 @@ public class Klinik
 {
     public int Id { get; set; }
 
-    [Required(ErrorMessage = "Klinik adı zorunludur."), StringLength(100)]
+    [Required(ErrorMessage = "Klinik adı zorunludur."), StringLength(100, ErrorMessage = "{0} en fazla {1} karakter olabilir.")]
     public string Ad { get; set; } = string.Empty;
 
-    [StringLength(250)]
+    [StringLength(250, ErrorMessage = "{0} en fazla {1} karakter olabilir.")]
     public string? Adres { get; set; }
 
-    [Phone(ErrorMessage = "Geçerli bir telefon giriniz."), StringLength(20)]
+    [Phone(ErrorMessage = "Geçerli bir telefon giriniz."), StringLength(20, ErrorMessage = "{0} en fazla {1} karakter olabilir.")]
     public string? Telefon { get; set; }
 
     public List<KlinikCalismaSaati> CalismaSaatleri { get; set; } = new();

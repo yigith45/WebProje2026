@@ -1,9 +1,12 @@
+using System.Globalization;
 using System.Security.Cryptography;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Localization;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using VetKlinik.Data;
+using VetKlinik.Infrastructure;
 using VetKlinik.Models;
 using VetKlinik.Services;
 
@@ -24,6 +27,7 @@ builder.Services.AddIdentity<ApplicationUser, IdentityRole>(o =>
     o.User.RequireUniqueEmail = true;
 })
 .AddEntityFrameworkStores<ApplicationDbContext>()
+.AddErrorDescriber<TurkceIdentityHatalari>()
 .AddDefaultTokenProviders();
 
 builder.Services.ConfigureApplicationCookie(o =>
@@ -75,7 +79,11 @@ builder.Services.AddMcpServer()
     .WithHttpTransport(o => o.Stateless = true)   // her istek bağımsız; kimlik her çağrıda JWT'den okunur
     .WithTools<VetKlinik.Mcp.VetMcpAraclari>();
 
-builder.Services.AddControllersWithViews();
+builder.Services.AddControllersWithViews(options =>
+{
+    TurkceHataMesajlari.Uygula(options);                                      // Türkçe doğrulama mesajları
+    options.ModelBinderProviders.Insert(0, new OndalikModelBinderProvider()); // 3,84 ve 3.84 aynı sayı olsun
+});
 
 var app = builder.Build();
 
@@ -86,6 +94,15 @@ if (!app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+
+// Sayı/tarih biçimleri (virgüllü ondalık, gg.AA.yyyy) için sunucu kültürü sabit olarak Türkçe
+var trKultur = new CultureInfo("tr-TR");
+app.UseRequestLocalization(new RequestLocalizationOptions
+{
+    DefaultRequestCulture = new RequestCulture(trKultur),
+    SupportedCultures = new List<CultureInfo> { trKultur },
+    SupportedUICultures = new List<CultureInfo> { trKultur }
+});
 // Yüklenen hayvan fotoğrafları (wwwroot/uploads) çalışma anında eklendiği için gerekli
 app.UseStaticFiles();
 app.UseRouting();

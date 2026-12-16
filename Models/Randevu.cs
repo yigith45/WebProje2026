@@ -32,7 +32,7 @@ public class Randevu
 
     public RandevuDurumu Durum { get; set; } = RandevuDurumu.Bekliyor;
 
-    [StringLength(2000), Display(Name = "Muayene Notu")]
+    [StringLength(2000, ErrorMessage = "{0} en fazla {1} karakter olabilir."), Display(Name = "Muayene Notu")]
     public string? MuayeneNotu { get; set; }
 
     public DateTime Bitis => Baslangic.AddMinutes(SureDakika);

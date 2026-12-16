@@ -10,13 +10,13 @@ public class EvcilHayvan
     public string SahipId { get; set; } = string.Empty;
     public ApplicationUser? Sahip { get; set; }
 
-    [Required(ErrorMessage = "Hayvan adı zorunludur."), StringLength(60)]
+    [Required(ErrorMessage = "Hayvan adı zorunludur."), StringLength(60, ErrorMessage = "{0} en fazla {1} karakter olabilir.")]
     public string Ad { get; set; } = string.Empty;
 
-    [Required(ErrorMessage = "Tür zorunludur."), StringLength(40)]
+    [Required(ErrorMessage = "Tür zorunludur."), StringLength(40, ErrorMessage = "{0} en fazla {1} karakter olabilir.")]
     public string Tur { get; set; } = string.Empty;
 
-    [StringLength(60)]
+    [StringLength(60, ErrorMessage = "{0} en fazla {1} karakter olabilir.")]
     public string? Irk { get; set; }
 
     [DataType(DataType.Date), Display(Name = "Doğum Tarihi")]
@@ -37,7 +37,7 @@ public class AsiKaydi
     public int EvcilHayvanId { get; set; }
     public EvcilHayvan? EvcilHayvan { get; set; }
 
-    [Required(ErrorMessage = "Aşı adı zorunludur."), StringLength(80)]
+    [Required(ErrorMessage = "Aşı adı zorunludur."), StringLength(80, ErrorMessage = "{0} en fazla {1} karakter olabilir.")]
     [Display(Name = "Aşı Adı")]
     public string AsiAdi { get; set; } = string.Empty;
 

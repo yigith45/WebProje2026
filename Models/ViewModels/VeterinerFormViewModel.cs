@@ -6,7 +6,7 @@ public class VeterinerFormViewModel
 {
     public int Id { get; set; }
 
-    [Required(ErrorMessage = "Ad soyad zorunludur."), StringLength(100)]
+    [Required(ErrorMessage = "Ad soyad zorunludur."), StringLength(100, ErrorMessage = "{0} en fazla {1} karakter olabilir.")]
     [Display(Name = "Ad Soyad")]
     public string AdSoyad { get; set; } = string.Empty;
 

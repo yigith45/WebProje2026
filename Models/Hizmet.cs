@@ -6,10 +6,10 @@ public class Hizmet
 {
     public int Id { get; set; }
 
-    [Required(ErrorMessage = "Hizmet adı zorunludur."), StringLength(100)]
+    [Required(ErrorMessage = "Hizmet adı zorunludur."), StringLength(100, ErrorMessage = "{0} en fazla {1} karakter olabilir.")]
     public string Ad { get; set; } = string.Empty;
 
-    [StringLength(500)]
+    [StringLength(500, ErrorMessage = "{0} en fazla {1} karakter olabilir.")]
     public string? Aciklama { get; set; }
 
     [Range(5, 480, ErrorMessage = "Süre 5 ile 480 dakika arasında olmalıdır.")]

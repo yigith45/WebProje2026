@@ -6,7 +6,7 @@ public class Uzmanlik
 {
     public int Id { get; set; }
 
-    [Required(ErrorMessage = "Uzmanlık adı zorunludur."), StringLength(80)]
+    [Required(ErrorMessage = "Uzmanlık adı zorunludur."), StringLength(80, ErrorMessage = "{0} en fazla {1} karakter olabilir.")]
     public string Ad { get; set; } = string.Empty;
 
     public List<Veteriner> Veterinerler { get; set; } = new();
@@ -16,7 +16,7 @@ public class Veteriner
 {
     public int Id { get; set; }
 
-    [Required(ErrorMessage = "Ad soyad zorunludur."), StringLength(100)]
+    [Required(ErrorMessage = "Ad soyad zorunludur."), StringLength(100, ErrorMessage = "{0} en fazla {1} karakter olabilir.")]
     [Display(Name = "Ad Soyad")]
     public string AdSoyad { get; set; } = string.Empty;
 

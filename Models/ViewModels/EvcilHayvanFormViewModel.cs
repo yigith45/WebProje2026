@@ -6,13 +6,13 @@ public class EvcilHayvanFormViewModel
 {
     public int Id { get; set; }
 
-    [Required(ErrorMessage = "Hayvan adı zorunludur."), StringLength(60)]
+    [Required(ErrorMessage = "Hayvan adı zorunludur."), StringLength(60, ErrorMessage = "{0} en fazla {1} karakter olabilir.")]
     public string Ad { get; set; } = string.Empty;
 
-    [Required(ErrorMessage = "Tür zorunludur."), StringLength(40)]
+    [Required(ErrorMessage = "Tür zorunludur."), StringLength(40, ErrorMessage = "{0} en fazla {1} karakter olabilir.")]
     public string Tur { get; set; } = string.Empty;
 
-    [StringLength(60)]
+    [StringLength(60, ErrorMessage = "{0} en fazla {1} karakter olabilir.")]
     public string? Irk { get; set; }
 
     [DataType(DataType.Date), Display(Name = "Doğum Tarihi")]

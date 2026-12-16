@@ -4,7 +4,7 @@ namespace VetKlinik.Models.ViewModels;
 
 public class RegisterViewModel
 {
-    [Required(ErrorMessage = "Ad soyad zorunludur."), StringLength(100)]
+    [Required(ErrorMessage = "Ad soyad zorunludur."), StringLength(100, ErrorMessage = "{0} en fazla {1} karakter olabilir.")]
     [Display(Name = "Ad Soyad")]
     public string AdSoyad { get; set; } = string.Empty;
 
@@ -23,7 +23,7 @@ public class RegisterViewModel
 
 public class LoginViewModel
 {
-    [Required(ErrorMessage = "E-posta zorunludur."), EmailAddress]
+    [Required(ErrorMessage = "E-posta zorunludur."), EmailAddress(ErrorMessage = "Geçerli bir e-posta adresi giriniz.")]
     [Display(Name = "E-posta")]
     public string Email { get; set; } = string.Empty;
 
