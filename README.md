@@ -199,8 +199,7 @@ erDiagram
 | Veterinerler ve müsaitlik saatleri | <img width="2559" height="629" alt="Veteriner" src="https://github.com/user-attachments/assets/d5d89cf4-cfab-480b-9fe2-dbf219b900e6" /><img width="2559" height="630" alt="vet2" src="https://github.com/user-attachments/assets/338c9210-7da8-42f6-ae20-721731a6e215" />
 <img width="2559" height="624" alt="vet1" src="https://github.com/user-attachments/assets/ee3bb842-f6c5-4bd8-9071-136c24e863c9" /> |
 | Klinik bilgileri ve çalışma saatleri | <img width="2559" height="1086" alt="Klinik" src="https://github.com/user-attachments/assets/5dc63453-ea5c-428b-b616-02b09d2afc63" /> |
-| Evcil hayvan listesi | <img width="2559" height="1065" alt="Hayvan1" src="https://github.com/user-attachments/assets/cf79d33c-0f53-4180-8c83-6b8d47ca633c" /><img width="2559" height="918" alt="Hayvanlar" src="https://github.com/user-attachments/assets/65a50e5c-e1b5-49b7-b4fe-a8ffd49eb3fc" />
- |
+| Evcil hayvan listesi | <img width="2559" height="1065" alt="Hayvan1" src="https://github.com/user-attachments/assets/cf79d33c-0f53-4180-8c83-6b8d47ca633c" /><img width="2559" height="918" alt="Hayvanlar" src="https://github.com/user-attachments/assets/65a50e5c-e1b5-49b7-b4fe-a8ffd49eb3fc" /> |
 | Randevu alma (uygun saatler) | <img width="2559" height="644" alt="Randevu" src="https://github.com/user-attachments/assets/08797f39-2ac1-4d03-9024-c1a9d0479a6a" /> |
 | Randevu listesi, onay/ret | <img width="2027" height="503" alt="image" src="https://github.com/user-attachments/assets/b6d14496-4c94-47b4-a298-9b1683b3a651" /> |
 | Muayene notu girişi | <img width="2559" height="854" alt="image" src="https://github.com/user-attachments/assets/ff9af41b-04e7-483e-84c2-9dfd46ef2a0b" /> |
