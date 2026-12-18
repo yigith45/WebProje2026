@@ -1,6 +1,7 @@
 @model List<EvcilHayvan>
 @{
     ViewData["Title"] = "Hayvanlar";
+    ViewData["Bos"] = true;
     var gosterSahip = User.IsInRole("Admin") || User.IsInRole("Veteriner");
 }
 <div class="d-flex justify-content-between align-items-center mb-3">

@@ -1,10 +1,47 @@
-@{ ViewData["Title"] = "Ana Sayfa"; }
-<div class="text-center py-5">
-    <h1 class="display-5">Veteriner Kliniği Randevu ve Hasta Takip Sistemi</h1>
-    <p class="lead">Evcil dostlarınız için randevu alın, aşı ve muayene geçmişini takip edin.</p>
-    @if (User.Identity?.IsAuthenticated != true)
+@{
+    ViewData["Title"] = "Ana Sayfa";
+    ViewData["Bos"] = true;
+    var giris = User.Identity?.IsAuthenticated == true;
+}
+<section class="hero mb-4">
+    <h1>Evcil dostlarınız için tek yerde randevu ve sağlık takibi</h1>
+    <p>Veteriner randevunuzu birkaç tıkla alın, aşı takvimini ve muayene geçmişini kolayca takip edin.</p>
+    @if (!giris)
     {
-        <a class="btn btn-primary btn-lg" asp-controller="Account" asp-action="Register">Üye Ol</a>
-        <a class="btn btn-outline-secondary btn-lg" asp-controller="Account" asp-action="Login">Giriş Yap</a>
+        <a class="btn btn-light btn-lg me-2" asp-controller="Account" asp-action="Register">Hemen Üye Ol</a>
+        <a class="btn btn-outline-light btn-lg" asp-controller="Account" asp-action="Login">Giriş Yap</a>
     }
+    else if (User.IsInRole("Uye") || User.IsInRole("Admin"))
+    {
+        <a class="btn btn-light btn-lg me-2" asp-controller="Randevular" asp-action="Create">Randevu Al</a>
+        <a class="btn btn-outline-light btn-lg" asp-controller="EvcilHayvanlar" asp-action="Index">Hayvanlar</a>
+    }
+    else
+    {
+        <a class="btn btn-light btn-lg" asp-controller="Randevular" asp-action="Index">Randevularım</a>
+    }
+</section>
+
+<div class="row g-3">
+    <div class="col-md-4">
+        <div class="sayfa-karti h-100">
+            <div class="ozellik-ikon">📅</div>
+            <h5>Kolay randevu</h5>
+            <p class="text-secondary mb-0">Hizmeti ve tarihi seçin, hekimin boş saatleri anında listelensin. Çakışmalar sistem tarafından önlenir.</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="sayfa-karti h-100">
+            <div class="ozellik-ikon">💉</div>
+            <h5>Aşı takibi</h5>
+            <p class="text-secondary mb-0">Her hayvanın aşı geçmişi, yaklaşan ve geciken dozları tek ekranda görünür.</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="sayfa-karti h-100">
+            <div class="ozellik-ikon">📋</div>
+            <h5>Muayene geçmişi</h5>
+            <p class="text-secondary mb-0">Hekimin her muayene sonrası girdiği notlar, hayvanınızın sayfasında saklanır.</p>
+        </div>
+    </div>
 </div>
