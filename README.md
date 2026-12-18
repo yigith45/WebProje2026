@@ -192,20 +192,18 @@ erDiagram
 
 | Ekran | Görüntü |
 |---|---|
-| Ana sayfa | ![Ana sayfa](docs/ekran-goruntuleri/ana-sayfa.png) |
-| Üye ol / giriş | ![Üye ol](docs/ekran-goruntuleri/uye-ol.png) |
-| Yönetim paneli | ![Yönetim paneli](docs/ekran-goruntuleri/yonetim-paneli.png) |
-| Hizmetler (CRUD) | ![Hizmetler](docs/ekran-goruntuleri/hizmetler.png) |
-| Veterinerler ve müsaitlik saatleri | ![Veterinerler](docs/ekran-goruntuleri/veterinerler.png) |
-| Klinik bilgileri ve çalışma saatleri | ![Klinik](docs/ekran-goruntuleri/klinik.png) |
-| Evcil hayvan listesi | ![Hayvanlar](docs/ekran-goruntuleri/hayvanlar.png) |
-| Hayvan detayı, aşı kayıtları | ![Hayvan detayı](docs/ekran-goruntuleri/hayvan-detay.png) |
-| Randevu alma (uygun saatler) | ![Randevu alma](docs/ekran-goruntuleri/randevu-al.png) |
-| Randevu çakışma uyarısı | ![Çakışma](docs/ekran-goruntuleri/randevu-cakisma.png) |
-| Randevu listesi, onay/ret | ![Randevular](docs/ekran-goruntuleri/randevular.png) |
-| Muayene notu girişi | ![Muayene notu](docs/ekran-goruntuleri/muayene-notu.png) |
-| Doğrulama uyarıları (Türkçe) | ![Doğrulama](docs/ekran-goruntuleri/dogrulama.png) |
-| Başkasının hayvanına erişim: 404 | ![Yetki](docs/ekran-goruntuleri/yetki-404.png) |
+| Ana sayfa | <img width="2559" height="1308" alt="anasayfa" src="https://github.com/user-attachments/assets/025f12a4-4411-4788-9521-75cf010863cc" /> |
+| Üye ol / giriş | <img width="2559" height="1184" alt="UyeGirisi" src="https://github.com/user-attachments/assets/6d269d4f-50f3-44dc-839d-bd4401c8ce02" /> |
+| Yönetim paneli | <img width="2559" height="489" alt="YonetimPaneli" src="https://github.com/user-attachments/assets/62f1a9eb-b595-484d-849b-98e31b4b4df5" /> |
+| Hizmetler (CRUD) | <img width="2559" height="880" alt="Hizmetler" src="https://github.com/user-attachments/assets/ae195402-8284-48e5-aec1-34c191acdd5d" /> |
+| Veterinerler ve müsaitlik saatleri | <img width="2559" height="629" alt="Veteriner" src="https://github.com/user-attachments/assets/d5d89cf4-cfab-480b-9fe2-dbf219b900e6" /><img width="2559" height="630" alt="vet2" src="https://github.com/user-attachments/assets/338c9210-7da8-42f6-ae20-721731a6e215" />
+<img width="2559" height="624" alt="vet1" src="https://github.com/user-attachments/assets/ee3bb842-f6c5-4bd8-9071-136c24e863c9" /> |
+| Klinik bilgileri ve çalışma saatleri | <img width="2559" height="1086" alt="Klinik" src="https://github.com/user-attachments/assets/5dc63453-ea5c-428b-b616-02b09d2afc63" /> |
+| Evcil hayvan listesi | <img width="2559" height="1065" alt="Hayvan1" src="https://github.com/user-attachments/assets/cf79d33c-0f53-4180-8c83-6b8d47ca633c" /><img width="2559" height="918" alt="Hayvanlar" src="https://github.com/user-attachments/assets/65a50e5c-e1b5-49b7-b4fe-a8ffd49eb3fc" />
+ |
+| Randevu alma (uygun saatler) | <img width="2559" height="644" alt="Randevu" src="https://github.com/user-attachments/assets/08797f39-2ac1-4d03-9024-c1a9d0479a6a" /> |
+| Randevu listesi, onay/ret | <img width="2027" height="503" alt="image" src="https://github.com/user-attachments/assets/b6d14496-4c94-47b4-a298-9b1683b3a651" /> |
+| Muayene notu girişi | <img width="2559" height="854" alt="image" src="https://github.com/user-attachments/assets/ff9af41b-04e7-483e-84c2-9dfd46ef2a0b" /> |
 
 ## 7. REST API
 
