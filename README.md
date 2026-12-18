@@ -358,11 +358,11 @@ Inspector'da yeni bir sunucu eklenir: Transport `streamable-http`, URL `https://
 
 | Görüntü | Dosya |
 |---|---|
-| Sunucu bağlantısı | ![Bağlantı](docs/ekran-goruntuleri/mcp-baglanti.png) |
-| Araç listesi | ![Araçlar](docs/ekran-goruntuleri/mcp-araclar.png) |
-| `asi_takvimi` çağrısı | ![Aşı takvimi](docs/ekran-goruntuleri/mcp-asi-takvimi.png) |
-| `randevu_olustur` çağrısı (başarılı) | ![Randevu oluştur](docs/ekran-goruntuleri/mcp-randevu-olustur.png) |
-| `randevu_olustur` çakışma açıklaması | ![Çakışma](docs/ekran-goruntuleri/mcp-cakisma.png) |
+| Sunucu bağlantısı | <img width="2559" height="1311" alt="image" src="https://github.com/user-attachments/assets/41f91997-70be-46af-9c70-f38e32ac1805" /> |
+| Araç listesi | <img width="2559" height="1187" alt="image" src="https://github.com/user-attachments/assets/d9c3c997-f21d-4452-b552-10f373c9d723" /> |
+| `asi_takvimi` çağrısı | <img width="2559" height="1187" alt="image" src="https://github.com/user-attachments/assets/ece4115f-4728-4e3d-bac2-850472a7bebd" /> |
+| `randevu_olustur` çağrısı (başarılı) | <img width="2559" height="1144" alt="image" src="https://github.com/user-attachments/assets/5fe2a1d3-3945-4c9d-a80a-2e18057a8535" /> |
+| `randevu_olustur` çakışma açıklaması | <img width="2559" height="1186" alt="image" src="https://github.com/user-attachments/assets/177bf458-2224-451d-a298-c38de027b1a3" /> |
 
 ## 9. Mimari ve proje yapısı
 
