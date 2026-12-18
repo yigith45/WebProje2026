@@ -1,10 +1,11 @@
 # Veteriner Kliniği Randevu ve Hasta Takip Sistemi
 
-
-**Öğrenci No:**  B231200029
-**Ad Soyad:**  Yiğit Hasleblebici
-**Ders Grubu:**  1. Öğretim A
-**GitHub:** https://github.com/yigith45/WebProje2026
+| | |
+|---|---|
+| **Öğrenci No** | B231200029 |
+| **Ad Soyad** | Yiğit Hasleblebici |
+| **Ders Grubu** | 1. Öğretim A |
+| **GitHub** | [https://github.com/yigith45/WebProje2026] |
 
 Web Programlama dersi 2026-2027 Güz dönemi proje ödevi. ASP.NET Core MVC ile geliştirilmiş, bir veteriner kliniğinin hizmetlerini, hekimlerini, hayvan sahiplerini, evcil hayvanlarını, aşı kayıtlarını ve randevularını yöneten web uygulaması. Uygulama ayrıca REST API sunar ve işlevlerini bir yapay zekâ asistanının çağırabileceği bir **MCP sunucusu** olarak yayınlar.
 
@@ -75,7 +76,7 @@ dotnet run --launch-profile https
 
 - Veritabanı (`VetKlinikDb`) uygulama ilk açıldığında migration'lar uygulanarak **otomatik oluşturulur**. İstenirse elle de oluşturulabilir: `dotnet ef database update`
 - Başlangıçta roller, admin kullanıcısı, örnek hizmetler, uzmanlıklar ve klinik çalışma saatleri eklenir.
-- Admin hesabı: **b231200029@sakarya.edu.tr** / şifre: **sau** (e-posta `appsettings.json` içindeki `Seed:AdminEmail` alanından okunur)
+- Admin hesabı: **[ÖĞRENCİ_NUMARASI]@sakarya.edu.tr** / şifre: **sau** (e-posta `appsettings.json` içindeki `Seed:AdminEmail` alanından okunur)
 - Veteriner hesabı admin panelinden "Veterinerler > Yeni Veteriner" ile oluşturulur, üyeler "Üye Ol" sayfasından kayıt olur.
 
 **JWT anahtarı (güvenlik):** İmzalama anahtarı depoda tutulmaz, [User Secrets](https://learn.microsoft.com/aspnet/core/security/app-secrets) kullanılır:
@@ -88,6 +89,8 @@ Tanımlanmazsa uygulama her açılışta geçici bir anahtar üretir (yeniden ba
 
 ## 4. Roller ve yetkilendirme
 
+| Rol | Yetkiler |
+|---|---|
 | **Admin** | Tüm yönetim ekranları, tüm hayvan ve randevular, randevu onay/ret, raporlar |
 | **Veteriner** | Kendi randevuları (onay/ret/muayene notu), randevusu olan hayvanların aşı kayıtları |
 | **Üye** | Kendi hayvanları, aşıları ve randevuları; randevu alma |
@@ -187,26 +190,22 @@ erDiagram
 
 ## 6. Ekran görüntüleri
 
-> Görüntüleri `docs/ekran-goruntuleri/` klasörüne ekleyip aşağıdaki yolları dosya adlarıyla eşleştir.
-
 | Ekran | Görüntü |
 |---|---|
-| Ana sayfa | <img width="2559" height="1308" alt="anasayfa" src="https://github.com/user-attachments/assets/5c64dc7b-6530-4958-a592-6d8d5db6dfa2" />
-
-| Üye ol / giriş | <img width="2559" height="1308" alt="image" src="https://github.com/user-attachments/assets/d2d8d539-0ea1-49f4-959d-b1e098630999" />
-| Yönetim paneli | <img width="2559" height="1311" alt="image" src="https://github.com/user-attachments/assets/e3913113-4736-4d85-a278-7a5bdd868e4f" />
-| Hizmetler (CRUD) | <img width="2559" height="1309" alt="image" src="https://github.com/user-attachments/assets/386c7e90-86cd-4b38-a4a0-bc218f6403aa" />
-| Veterinerler ve müsaitlik saatleri | <img width="2008" height="575" alt="image" src="https://github.com/user-attachments/assets/ed3ab3e5-c4cf-46e8-ae51-3267f97f1925" /><img width="1062" height="426" alt="image" src="https://github.com/user-attachments/assets/7e007069-2af9-4089-9d0d-6574ec4a77e8" /><img width="1064" height="424" alt="image" src="https://github.com/user-attachments/assets/dcad7bea-3efb-454a-abd7-26ca859212b7" />
-| Klinik bilgileri ve çalışma saatleri | <img width="2046" height="1043" alt="image" src="https://github.com/user-attachments/assets/a8eaf2f7-cabd-41ec-a11c-ddc735d1ca69" />
-| Evcil hayvan listesi | <img width="2559" height="1307" alt="image" src="https://github.com/user-attachments/assets/baa462ca-f731-4483-818e-4d27a76053f5" />
-
-| Hayvan detayı, aşı kayıtları | <img width="2559" height="1188" alt="image" src="https://github.com/user-attachments/assets/551c5be7-05b3-4809-a25d-2e7852851a2f" />
-| Randevu alma (uygun saatler) | <img width="2559" height="1187" alt="image" src="https://github.com/user-attachments/assets/d67122c6-2e60-4f55-86ee-0862d40f52cf" />
-| Randevu çakışma | <img width="2559" height="1188" alt="image" src="https://github.com/user-attachments/assets/0a04b332-bc38-4f80-9338-b300b06a903d" />
-| Randevu listesi, onay/ret | 
-| Muayene notu girişi | 
-| Doğrulama uyarıları (Türkçe) | 
-| Başkasının hayvanına erişim: 404 | 
+| Ana sayfa | ![Ana sayfa](docs/ekran-goruntuleri/ana-sayfa.png) |
+| Üye ol / giriş | ![Üye ol](docs/ekran-goruntuleri/uye-ol.png) |
+| Yönetim paneli | ![Yönetim paneli](docs/ekran-goruntuleri/yonetim-paneli.png) |
+| Hizmetler (CRUD) | ![Hizmetler](docs/ekran-goruntuleri/hizmetler.png) |
+| Veterinerler ve müsaitlik saatleri | ![Veterinerler](docs/ekran-goruntuleri/veterinerler.png) |
+| Klinik bilgileri ve çalışma saatleri | ![Klinik](docs/ekran-goruntuleri/klinik.png) |
+| Evcil hayvan listesi | ![Hayvanlar](docs/ekran-goruntuleri/hayvanlar.png) |
+| Hayvan detayı, aşı kayıtları | ![Hayvan detayı](docs/ekran-goruntuleri/hayvan-detay.png) |
+| Randevu alma (uygun saatler) | ![Randevu alma](docs/ekran-goruntuleri/randevu-al.png) |
+| Randevu çakışma uyarısı | ![Çakışma](docs/ekran-goruntuleri/randevu-cakisma.png) |
+| Randevu listesi, onay/ret | ![Randevular](docs/ekran-goruntuleri/randevular.png) |
+| Muayene notu girişi | ![Muayene notu](docs/ekran-goruntuleri/muayene-notu.png) |
+| Doğrulama uyarıları (Türkçe) | ![Doğrulama](docs/ekran-goruntuleri/dogrulama.png) |
+| Başkasının hayvanına erişim: 404 | ![Yetki](docs/ekran-goruntuleri/yetki-404.png) |
 
 ## 7. REST API
 
@@ -216,7 +215,7 @@ API, `/api/...` altında çalışır, **JWT** ile korunur ve entity yerine **DTO
 POST /api/auth/token
 Content-Type: application/json
 
-{ "email": "[ÖĞRENCİ_NUMARASI]@sakarya.edu.tr", "sifre": "sau" }
+{ "email": "b231200029@sakarya.edu.tr", "sifre": "sau" }
 ```
 
 Dönen `token`, sonraki isteklerde `Authorization: Bearer <token>` başlığıyla gönderilir. Hatalı girişte 401 döner.
@@ -250,15 +249,38 @@ Host: localhost:7009
 Authorization: Bearer eyJhbGciOiJIUzI1NiIs...
 ```
 
-**Cevap: 200 OK** *(kendi çıktınla değiştir)*
+**Cevap: 200 OK**
 
 ```json
 [
   {
+    "id": 1,
+    "adSoyad": "Kerem Aksoy",
+    "uzmanliklar": [
+      "Cerrahi",
+      "Dermatoloji",
+      "Egzotik Hayvan",
+      "Küçük Hayvan"
+    ],
+    "hizmetler": [
+      "Kısırlaştırma",
+      "Muayene",
+      "Tıraş ve Bakım"
+    ]
+  },
+  {
     "id": 2,
-    "adSoyad": "testvet",
-    "uzmanliklar": ["Cerrahi", "Dermatoloji", "Egzotik Hayvan", "Küçük Hayvan"],
-    "hizmetler": ["Aşı", "Diş Temizliği", "Kısırlaştırma", "Muayene", "Tıraş ve Bakım"]
+    "adSoyad": "Selin Demirtaş",
+    "uzmanliklar": [
+      "Cerrahi",
+      "Dermatoloji",
+      "Egzotik Hayvan",
+      "Küçük Hayvan"
+    ],
+    "hizmetler": [
+      "Aşı",
+      "Diş Temizliği"
+    ]
   }
 ]
 ```
@@ -275,12 +297,22 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiIs...
 ```json
 {
   "hayvanId": 1,
-  "hayvanAdi": "Pamuk",
+  "hayvanAdi": "Şans",
   "gecmis": [
-    { "id": 1, "asiAdi": "Kuduz", "yapilmaTarihi": "2026-06-10T00:00:00", "sonrakiDozTarihi": "2027-06-10T00:00:00" }
+    {
+      "id": 2,
+      "asiAdi": "Parazit",
+      "yapilmaTarihi": "2026-12-18T00:00:00",
+      "sonrakiDozTarihi": "2027-12-18T00:00:00"
+    }
   ],
   "yaklasan": [
-    { "id": 1, "asiAdi": "Kuduz", "yapilmaTarihi": "2026-06-10T00:00:00", "sonrakiDozTarihi": "2027-06-10T00:00:00" }
+    {
+      "id": 2,
+      "asiAdi": "Parazit",
+      "yapilmaTarihi": "2026-12-18T00:00:00",
+      "sonrakiDozTarihi": "2027-12-18T00:00:00"
+    }
   ],
   "geciken": []
 }
@@ -289,7 +321,9 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiIs...
 **Hata örneği:** çakışan randevu, `POST /api/randevular` → **400 Bad Request**
 
 ```json
-{ "hata": "testvet bu saatte dolu (10:00-10:30 arasında başka bir randevusu var)." }
+{
+  "hata": "Kerem Aksoy bu saatte dolu (10:00-10:30 arasında başka bir randevusu var)."
+}
 ```
 
 Test için depodaki `VetKlinik.http` dosyası kullanılabilir (Visual Studio'da isteklerin üstünde "İsteği gönder" bağlantısı çıkar).
