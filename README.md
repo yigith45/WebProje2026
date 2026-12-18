@@ -327,11 +327,11 @@ Test için depodaki `VetKlinik.http` dosyası kullanılabilir (Visual Studio'da 
 
 | Görüntü | Dosya |
 |---|---|
-| Token alma | ![Token](docs/ekran-goruntuleri/api-token.png) |
-| Veteriner listesi | ![Veterinerler](docs/ekran-goruntuleri/api-veterinerler.png) |
-| Uygun hekimler | ![Musait](docs/ekran-goruntuleri/api-musait.png) |
-| Aşı geçmişi | ![Aşılar](docs/ekran-goruntuleri/api-asilar.png) |
-| Hizmet özeti (ciro) | ![Rapor](docs/ekran-goruntuleri/api-rapor.png) |
+| Token alma | !<img width="1938" height="1009" alt="image" src="https://github.com/user-attachments/assets/c948e857-48e0-4ad2-8375-c7aa2996b226" /> |
+| Veteriner listesi | <img width="1942" height="1013" alt="image" src="https://github.com/user-attachments/assets/ecc66409-c9e4-4ddc-bb81-22368b7131ee" /> |
+| Uygun hekimler | <img width="1944" height="1012" alt="image" src="https://github.com/user-attachments/assets/4c0f8e7e-aa7b-4703-84e4-9ce684b4469f" /> |
+| Aşı geçmişi | !<img width="1943" height="1012" alt="image" src="https://github.com/user-attachments/assets/6fc01758-d99f-4c22-89e5-5665e29fcaa5" /> |
+| Hizmet özeti (ciro) | <img width="1942" height="1012" alt="image" src="https://github.com/user-attachments/assets/78cd4a76-a430-4cb6-b323-ec3e2ac7ac2c" /> |
 
 ## 8. MCP sunucusu
 
